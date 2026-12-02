@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فەرهەنگی کلیلەکان</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: "UniKurd";
+    src: url("fonts/unikurd.ttf") format("truetype"),
+         url("fonts/unikurd.otf") format("opentype");
+    font-display: swap;
+  }
+  :root {
+    --burgundy: #660026;
+    --cream: #fbf0e3;
+    --blue: #b4cfdc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "UniKurd", "Noto Sans Arabic", Tahoma, sans-serif;
+    background: linear-gradient(160deg, #f9cfdc, #f2a9bf);
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+  }
+  .bg i { position: fixed; border-radius: 50%; z-index: 0; }
+  .b1 { width: 360px; height: 360px; background: var(--burgundy); top: -200px; left: -150px; }
+  .b2 { width: 420px; height: 420px; background: var(--blue); bottom: -230px; left: -170px; opacity: 0.9; }
+  .b3 { width: 300px; height: 220px; background: var(--burgundy); bottom: -150px; right: -100px; }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    max-width: 1000px;
+    min-height: calc(100vh - 32px);
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 26px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 50px rgba(102, 0, 38, 0.22);
+    overflow: hidden;
+  }
+
+  .side {
+    width: 220px;
+    padding: 20px 14px;
+    background: rgba(255, 255, 255, 0.3);
+    border-inline-end: 1px solid rgba(255, 255, 255, 0.7);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .back { color: var(--burgundy); text-decoration: none; font-size: 14px; opacity: 0.85; }
+  .side h2 { color: var(--burgundy); font-size: 18px; font-weight: 400; margin: 6px 0; }
+  .cats { display: flex; flex-direction: column; gap: 6px; }
+  .cat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--burgundy);
+    font-family: inherit;
+    font-size: 16px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    cursor: pointer;
+    text-align: right;
+  }
+  .cat:hover { background: rgba(255, 255, 255, 0.5); }
+  .cat.active { background: var(--burgundy); color: var(--cream); }
+  .num {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--burgundy);
+    border-radius: 999px;
+    padding: 1px 8px;
+  }
+  .cat.active .num { background: rgba(255, 255, 255, 0.25); color: var(--cream); }
+
+  .main { flex: 1; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 999px;
+    box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.7), 0 6px 16px rgba(102, 0, 38, 0.12);
+  }
+  .search svg { width: 22px; height: 22px; flex: none; stroke: var(--burgundy); fill: none; stroke-width: 2; }
+  .search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 17px;
+    padding: 10px 0;
+    outline: none;
+    color: var(--burgundy);
+  }
+  .search input::placeholder { color: rgba(102, 0, 38, 0.5); }
+  .search .spark { color: var(--burgundy); font-size: 20px; }
+  .count { color: var(--burgundy); font-size: 14px; opacity: 0.8; }
+
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .dot { width: 30px; height: 30px; border-radius: 9px; flex: none; }
+  .info { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .ku { color: var(--burgundy); font-size: 16px; line-height: 1.6; }
+  .tag {
+    align-self: flex-start;
+    background: rgba(180, 207, 220, 0.7);
+    color: var(--burgundy);
+    border-radius: 999px;
+    padding: 1px 10px;
+    font-size: 12px;
+  }
+  kbd {
+    flex: none;
+    background: var(--burgundy);
+    color: var(--cream);
+    border-radius: 10px;
+    padding: 5px 12px;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .empty { color: var(--burgundy); opacity: 0.75; text-align: center; padding: 40px 0; }
+  .foot { margin-top: auto; padding-top: 14px; text-align: center; color: var(--burgundy); font-size: 13px; opacity: 0.8; }
+
+  @media (max-width: 700px) {
+    .app { flex-direction: column; }
+    .side { width: 100%; flex-direction: row; align-items: center; overflow-x: auto; border-inline-end: none; border-bottom: 1px solid rgba(255, 255, 255, 0.7); }
+    .side h2 { display: none; }
+    .cats { flex-direction: row; }
+    .cat, .back { white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+  <div class="app">
+    <aside class="side">
+      <a class="back" href="index.html">→ سەرەتا</a>
+      <h2>پۆلەکان</h2>
+      <nav class="cats">
+        <button class="cat active" data-cat="all">هەموو <span class="num">0</span></button>
+        <button class="cat" data-cat="ویندۆز">ویندۆز <span class="num">0</span></button>
+        <button class="cat" data-cat="Photoshop">Photoshop <span class="num">0</span></button>
+        <button class="cat" data-cat="Illustrator">Illustrator <span class="num">0</span></button>
+        <button class="cat" data-cat="Word">Word <span class="num">0</span></button>
+        <button class="cat" data-cat="Excel">Excel <span class="num">0</span></button>
+        <button class="cat" data-cat="Chrome">Chrome <span class="num">0</span></button>
+        <button class="cat" data-cat="PowerPoint">PowerPoint <span class="num">0</span></button>
+        <button class="cat" data-cat="Access">Access <span class="num">0</span></button>
+        <button class="cat" data-cat="VS Code">VS Code <span class="num">0</span></button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+        <input id="q" type="text" placeholder="بگەڕێ... (نموونە: Ctrl J یان کۆپی)">
+        <span class="spark">✦</span>
+      </div>
+      <div id="count" class="count"></div>
+      <div id="list" class="list"></div>
+      <p class="foot">دروستکراوە لەلایەن سۆزین سەعید</p>
+    </main>
+  </div>
+
+  <script src="shortcuts.js"></script>
+  <script>
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const norm = s => String(s).toLowerCase().replace(/[\s+]/g, "");
+    const colors = { "Photoshop": "#e98fa9", "Illustrator": "#9fbfd0" };
+
+    const list = document.getElementById("list");
+    const count = document.getElementById("count");
+    const input = document.getElementById("q");
+    const buttons = document.querySelectorAll(".cat");
+    let cat = "all";
+
+    function updateCounts() {
+      buttons.forEach(b => {
+        const c = b.dataset.cat;
+        const n = c === "all" ? data.length : data.filter(d => d.cat === c).length;
+        b.querySelector(".num").textContent = n;
+      });
+    }
+
+    function show() {
+      if (typeof data === "undefined" || data.length === 0) {
+        count.textContent = "";
+        list.innerHTML = '<p class="empty">چاوەڕێی هێنانی کلیلەکان بکە...</p>';
+        return;
+      }
+
+      updateCounts();
+
+      const q = norm(input.value);
+      const inCat = data.filter(d => cat === "all" || d.cat === cat);
+
+      if (inCat.length === 0) {
+        count.textContent = "";
+        list.innerHTML = '<p class="empty">هێشتا شۆرتکاتی ئەم پۆلە نەنووسراوە</p>';
+        return;
+      }
+
+      const found = inCat.filter(d => norm(d.k + d.d + d.s + d.cat).includes(q));
+      count.textContent = found.length + " شۆرتکات";
+
+      if (found.length === 0) {
+        list.innerHTML = '<p class="empty">هیچ ئەنجامێک نەدۆزرایەوە</p>';
+        return;
+      }
+
+      list.innerHTML = found.map(d =>
+        '<div class="row">' +
+          '<div class="dot" style="background:' + (colors[d.cat] || "#660026") + '"></div>' +
+          '<div class="info"><div class="ku">' + esc(d.d) + '</div>' +
+          '<span class="tag">' + esc(d.cat) + ' · ' + esc(d.s) + '</span></div>' +
+          '<kbd>' + esc(d.k) + '</kbd>' +
+        '</div>'
+      ).join("");
+    }
+
+    buttons.forEach(b => {
+      b.addEventListener("click", () => {
+        cat = b.dataset.cat;
+        buttons.forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        show();
+      });
+    });
+
+    input.addEventListener("input", show);
+    document.addEventListener("shortcutsLoaded", () => {
+      updateCounts();
+      show();
+    });
+    show();
+  </script>
+</body>
+</html>
